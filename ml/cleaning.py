@@ -17,7 +17,7 @@ def clean_used(df):
     # Keep only our columns and rename them
     df = df[list(config.USED_COLUMNS)].rename(columns=config.USED_COLUMNS)
 
-    for column in ["body_type", "fuel_type", "transmission", "owner_type", "city"]:
+    for column in config.USED_TEXTS:
         df[column] = df[column].str.strip().str.lower()
 
     df = df[df["price"] > 0]
